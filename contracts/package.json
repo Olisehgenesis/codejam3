@@ -1,0 +1,25 @@
+{
+  "name": "contracts",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "dotenvx run -- npx hardhat test",
+    "compile": "dotenvx run -- npx hardhat compile",
+    "deploy:testnet": "dotenvx run -f .env -- npx hardhat run scripts/deploy-factory.ts --network celoSepolia",
+    "deploy:mainnet": "dotenvx run -f .env -- npx hardhat run scripts/deploy-factory.ts --network celo",
+    "deploy:ignition:testnet": "dotenvx run -f .env.testnet -- npx hardhat ignition deploy ignition/modules/MiniPosFactory.ts --network celoSepolia",
+    "deploy:ignition:mainnet": "dotenvx run -f .env.mainnet -- npx hardhat ignition deploy ignition/modules/MiniPosFactory.ts --network celo"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ignition": "^3.0.5",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.1",
+    "@types/node": "^22.19.1",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.4",
+    "hardhat": "^3.0.14",
+    "typescript": "~5.8.3",
+    "viem": "^2.39.0"
+  },
+  "dependencies": {
+    "@dotenvx/dotenvx": "^1.51.1"
+  }
+}
